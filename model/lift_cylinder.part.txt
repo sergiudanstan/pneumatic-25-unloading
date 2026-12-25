@@ -1,0 +1,17 @@
+partdown 3
+part "Cilindru pneumatic (2)" {
+  material "6061-T6"
+  color "#d5d9d6"
+  bought
+
+  param d = 36 mm in 32..38 mm "Diametru"
+  sketch tube_plan on xy(1288 mm) { outline = circle(d: d, center: [376 mm, 0]) - circle(d: 12.6 mm, center: [376 mm, 0]) }
+  tube = extrude(tube_plan, 122 mm)
+  sketch cap_plan on xy(1284 mm) { outline = circle(d: 38 mm, center: [376 mm, 0]) }
+  cap = extrude(cap_plan, 10 mm)
+  sketch eye_plan on xz(10 mm) { outline = (circle(d: 28 mm, center: [376 mm, 1270 mm]) + rect(18 mm, 20 mm, center: [376 mm, 1280 mm])) - circle(d: 14.4 mm, center: [376 mm, 1270 mm]) }
+  eye = extrude(eye_plan, 20 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame foot = place(origin: [376 mm, 0, 1270 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame axis = place(origin: [376 mm, 0, 1270 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

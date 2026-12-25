@@ -1,0 +1,13 @@
+partdown 3
+part "Coloane (5)" {
+  material "4140 steel"
+  color "#dfe3e6"
+  made by machine then coat
+
+  param d = 50 mm in 45..50 mm "Diametru"
+  sketch plan on yz(-840 mm) { outline = circle(d: d, center: [-190 mm, 600 mm]) }
+  bar = extrude(plan, 900 mm)
+  sketch nut_plan on yz(-878 mm) { outline = circle(d: 78 mm, center: [-190 mm, 600 mm]) }
+  nut = extrude(nut_plan, 38 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

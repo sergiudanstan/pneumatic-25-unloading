@@ -1,0 +1,15 @@
+partdown 3
+part "Matriță, partea mobilă (4)" {
+  material "4140 steel"
+  color "#8a949c"
+  made by machine
+
+  param side = 270 mm in 250..280 mm "Latura matriței"
+  sketch plan on yz(-540 mm) { outline = rect(side, side, center: [0, 800 mm], corner: 6 mm) }
+  plate = extrude(plan, 60 mm)
+  sketch cavity_plan on plate.right { outline = rect(150.6 mm, 120.6 mm, center: [0, 800 mm], corner: 12 mm) }
+  cavity = cut(cavity_plan, depth: 25 mm)
+  sketch pin_plan on yz(-481 mm) { outline = repeat(circle(d: 19 mm), at: grid(center: [0, 800 mm], count: [2, 2], step: [220 mm, 220 mm])) }
+  pins = extrude(pin_plan, 36 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

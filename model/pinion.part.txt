@@ -1,0 +1,14 @@
+partdown 3
+part "Pinion" {
+  material "4140 steel"
+  color "#d9b45a"
+  made by machine then heat_treat
+
+  param teeth: count = 20 in 20..20 "Dinți"
+  sketch plan on xy(1217 mm) { outline = move(turn(gear(teeth, module: 4 mm), 9 deg), by: [496 mm, 0]) }
+  wheel = extrude(plan, 20 mm)
+  sketch hub_plan on xy(1214.5 mm) { outline = circle(d: 40 mm, center: [496 mm, 0]) }
+  hub = extrude(hub_plan, 32 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame turn = place(origin: [496 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

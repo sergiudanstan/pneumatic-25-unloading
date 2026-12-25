@@ -1,0 +1,15 @@
+partdown 3
+part "Placă spate și cilindru de închidere" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#7b8791"
+  made by cast then machine
+
+  param thick = 70 mm in 60..80 mm "Grosime"
+  sketch plan on yz(-840 mm) { outline = rect(500 mm, 540 mm, center: [0, 800 mm], corner: 14 mm) - repeat(circle(d: 50.8 mm), at: [[-190 mm, 600 mm], [190 mm, 600 mm], [-190 mm, 990 mm], [190 mm, 990 mm]]) }
+  plate = extrude(plan, thick)
+  sketch ram_plan on yz(-771 mm) { outline = circle(d: 150 mm, center: [0, 800 mm]) }
+  ram = extrude(ram_plan, 141 mm)
+  sketch cap_plan on yz(-856 mm) { outline = circle(d: 220 mm, center: [0, 800 mm]) }
+  cap = extrude(cap_plan, 17 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

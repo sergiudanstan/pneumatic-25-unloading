@@ -1,0 +1,16 @@
+partdown 3
+part "Unitate rotativă (6)" {
+  material "6061-T6"
+  color "#d5d9d6"
+  bought
+
+  param length = 250 mm in 230..250 mm "Lungime"
+  sketch section on xz(length / 2) { outline = rect(92 mm, 50 mm, center: [496 mm, 1182 mm], corner: 5 mm) }
+  body = extrude(section, length, down: true)
+  sketch caps on xz(length / 2 + 14 mm) { outline = circle(d: 38 mm, center: [496 mm, 1182 mm]) }
+  plugs = extrude(caps, length + 28 mm, down: true)
+  sketch ring_plan on xy(1206 mm) { outline = circle(d: 50 mm, center: [496 mm, 0]) }
+  ring = extrude(ring_plan, 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame turn = place(origin: [496 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

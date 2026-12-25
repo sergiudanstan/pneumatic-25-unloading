@@ -1,0 +1,28 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-25T19:00:00Z"
+ },
+ "title": "Extragere piese injectate",
+ "units": "engineering",
+ "couldInjure": true,
+ "risks": [
+  "injury"
+ ],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Scoate piesa și pune-o pe bandă"
+  },
+  {
+   "title": "Build it",
+   "about": "Ce cumperi și cum montezi"
+  },
+  {
+   "title": "Estimate cycle",
+   "about": "Estimate: durata unui ciclu"
+  }
+ ],
+ "safetyCheck": {"risks":["injury"],"outcome":"done","at":"2026-12-25T17:40:09.919Z"}
+}

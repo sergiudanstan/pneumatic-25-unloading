@@ -1,0 +1,20 @@
+partdown 3
+part "Unitate liniară de extragere (3)" {
+  material "6061-T6"
+  color "#c3c8cc"
+  bought
+
+  param rod_d = 24 mm in 20..24 mm "Diametrul tijelor"
+  sketch end_a on yz(60 mm) { outline = rect(250 mm, 90 mm, center: [0, 1125 mm], corner: 5 mm) }
+  block_front = extrude(end_a, 34 mm)
+  sketch end_b on yz(600 mm) { outline = rect(250 mm, 90 mm, center: [0, 1125 mm], corner: 5 mm) - circle(d: 21 mm, center: [0, 1130 mm]) }
+  block_back = extrude(end_b, 34 mm)
+  sketch rod_plan on yz(90 mm) { outline = circle(d: rod_d, center: [-92 mm, 1130 mm]) + circle(d: rod_d, center: [92 mm, 1130 mm]) }
+  rods = extrude(rod_plan, 515 mm)
+  sketch cyl_plan on yz(633 mm) { outline = rect(64 mm, 64 mm, center: [0, 1130 mm], corner: 6 mm) - circle(d: 21 mm, center: [0, 1130 mm]) }
+  cylinder = extrude(cyl_plan, 210 mm)
+  sketch cap_plan on yz(842 mm) { outline = rect(68 mm, 68 mm, center: [0, 1130 mm], corner: 6 mm) }
+  cap = extrude(cap_plan, 16 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ax = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+}

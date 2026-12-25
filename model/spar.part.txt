@@ -1,0 +1,18 @@
+partdown 3
+part "Bară verticală cu portventuze" {
+  material "6061-T6"
+  color "#c3c8cc"
+  made by saw then drill
+
+  param width = 20 mm in 18..20 mm "Lățime"
+  sketch plan on xy(975 mm) { outline = rect(28 mm, width, center: [-144 mm, 0], corner: 2 mm) }
+  bar = extrude(plan, 612 mm)
+  sketch pins_plan on xz(25 mm) { outline = circle(d: 16 mm, center: [-144 mm, 1560 mm]) + circle(d: 16 mm, center: [-144 mm, 1480 mm]) }
+  pins = extrude(pins_plan, 50 mm, down: true)
+  sketch cross_plan on yz(-131 mm) { outline = rect(116 mm, 34 mm, center: [0, 995 mm], corner: 4 mm) }
+  cross = extrude(cross_plan, 10 mm)
+  sketch vacuum_plan on xy(1060 mm) { outline = rect(24 mm, 44 mm, center: [-168 mm, 0], corner: 3 mm) }
+  vacuum_generator = extrude(vacuum_plan, 90 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame top = place(origin: [-144 mm, 0, 1560 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

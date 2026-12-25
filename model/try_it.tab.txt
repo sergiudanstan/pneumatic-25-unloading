@@ -1,0 +1,133 @@
+{
+ "title": "Try it",
+ "about": "Scoate piesa și pune-o pe bandă",
+ "show": "world",
+ "format": "4.158",
+ "physics": 8,
+ "result": "simulated",
+ "place": "factory",
+ "design": {
+  "fixed": true,
+  "loose": [
+   "mouldings[0]"
+  ],
+  "hollow": [
+   "mould_fixed",
+   "mouldings[0]",
+   "guide_plate"
+  ]
+ },
+ "joints": {
+  "stroke": {
+   "friction": "80 N",
+   "sound": "plain"
+  },
+  "raise": {
+   "friction": "30 N·m",
+   "sound": "plain"
+  },
+  "swing": {
+   "friction": "5 N·m",
+   "sound": "motor"
+  }
+ },
+ "camera": {
+  "from": [
+   "-24 deg",
+   "20 deg"
+  ],
+  "at": [
+   "0 mm",
+   "-150 mm",
+   "950 mm"
+  ],
+  "span": "2300 mm"
+ },
+ "props": {
+  "suction": {
+   "on": "spar",
+   "at": [
+    "-117 mm",
+    0,
+    "995 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "8 mm",
+      "110 mm",
+      "36 mm"
+     ],
+     "ghost": true
+    }
+   ],
+   "opacity": 0
+  }
+ },
+ "magnets": {
+  "suction": {
+   "grade": "N52",
+   "north": [
+    1,
+    0,
+    0
+   ]
+  }
+ },
+ "steel": [
+  "mouldings[0]"
+ ],
+ "scenes": [
+  {
+   "title": "Extrage piesa",
+   "duration": "8 s",
+   "expect": [],
+   "inputs": [],
+   "steps": [
+    {
+     "t": "0.3 s",
+     "for": "0.9 s",
+     "drive": "stroke",
+     "to": "100 mm",
+     "most": "900 N",
+     "button": "Extrage piesa",
+     "restarts": true
+    },
+    {
+     "t": "1.3 s",
+     "for": "1.4 s",
+     "drive": "raise",
+     "to": "22 deg",
+     "most": "400 N·m"
+    },
+    {
+     "t": "2.8 s",
+     "for": "1.6 s",
+     "drive": "swing",
+     "to": "90 deg",
+     "most": "200 N·m"
+    },
+    {
+     "t": "4.5 s",
+     "for": "1.4 s",
+     "drive": "raise",
+     "to": "-21 deg",
+     "most": "400 N·m"
+    },
+    {
+     "t": "6.0 s",
+     "for": "0.05 s",
+     "change": "suction",
+     "field": 0
+    },
+    {
+     "t": "6.4 s",
+     "for": "1.0 s",
+     "drive": "raise",
+     "to": "10 deg",
+     "most": "400 N·m"
+    }
+   ]
+  }
+ ]
+}

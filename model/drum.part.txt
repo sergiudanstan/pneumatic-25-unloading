@@ -1,0 +1,13 @@
+partdown 3
+part "Tambur" {
+  material "1018 steel"
+  color "#aeb6bc"
+  bought
+
+  param d = 59.6 mm in 59..60 mm "Diametru"
+  sketch plan on xz(637 mm) { outline = circle(d: d, center: [-215 mm, 667 mm]) }
+  drum = extrude(plan, 214 mm, down: true)
+  sketch axle_plan on xz(660 mm) { outline = circle(d: 18 mm, center: [-215 mm, 667 mm]) }
+  axle = extrude(axle_plan, 260 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

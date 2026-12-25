@@ -1,0 +1,15 @@
+partdown 3
+part "Batiul mașinii" {
+  material "1018 steel"
+  color "#3f4a55"
+  made by saw then weld then coat
+
+  param height = 470 mm in 450..470 mm "Înălțime"
+  sketch plan on xy { outline = rect(1500 mm, 500 mm, center: [-110 mm, 0], corner: 16 mm) }
+  bed = extrude(plan, height)
+  sketch ways on bed.top { outline = rect(880 mm, 60 mm, center: [-442 mm, 190 mm]) + rect(880 mm, 60 mm, center: [-442 mm, -190 mm]) }
+  slideways = extrude(ways, 30 mm)
+  sketch doors on bed.front { outline = repeat(rect(400 mm, 330 mm, corner: 8 mm), at: [[-560 mm, 230 mm], [-110 mm, 230 mm], [340 mm, 230 mm]]) }
+  panels = extrude(doors, 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

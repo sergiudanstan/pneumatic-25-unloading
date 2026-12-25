@@ -1,0 +1,16 @@
+partdown 3
+part "Platou fix și carcasă" {
+  material "1018 steel"
+  color "#d5d9d6"
+  made by saw then weld then coat
+
+  param length = 640 mm in 600..640 mm "Lungime"
+  sketch plan on xy(470 mm) { outline = rect(length, 500 mm, center: [length / 2, 0], corner: 10 mm) }
+  block = extrude(plan, 610 mm)
+  sketch plate_plan on xy(500 mm) { outline = rect(90 mm, 520 mm, center: [45 mm, 0], corner: 4 mm) }
+  platen = extrude(plate_plan, 570 mm)
+  bars = hole(platen.left, at: [[-190 mm, 600 mm], [190 mm, 600 mm], [-190 mm, 990 mm], [190 mm, 990 mm]], d: 50.4 mm, depth: 60 mm)
+  sketch vent on block.front { outline = repeat(rect(180 mm, 10 mm, corner: 4 mm), at: row(from: [470 mm, 800 mm], to: [470 mm, 960 mm], count: 7)) }
+  vents = cut(vent, depth: 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

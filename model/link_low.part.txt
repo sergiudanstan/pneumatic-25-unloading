@@ -1,0 +1,19 @@
+partdown 3
+part "Braț paralelogram jos (1)" {
+  material "7075-T6"
+  color "#aeb6bc"
+  made by machine
+
+  param span = 520 mm in 520..520 mm "Lungime între bolțuri"
+  sketch side_a on xz(-11 mm) { outline = (rect(span, 30 mm, center: [116 mm, 1480 mm]) + circle(d: 36 mm, center: [376 mm, 1480 mm]) + circle(d: 36 mm, center: [-144 mm, 1480 mm])) - circle(d: 16.4 mm, center: [376 mm, 1480 mm]) - circle(d: 16.4 mm, center: [-144 mm, 1480 mm]) }
+  bar_back = extrude(side_a, 9 mm, down: true)
+  sketch side_b on xz(11 mm) { outline = (rect(span, 30 mm, center: [116 mm, 1480 mm]) + circle(d: 36 mm, center: [376 mm, 1480 mm]) + circle(d: 36 mm, center: [-144 mm, 1480 mm])) - circle(d: 16.4 mm, center: [376 mm, 1480 mm]) - circle(d: 16.4 mm, center: [-144 mm, 1480 mm]) }
+  bar_front = extrude(side_b, 9 mm)
+  // Spacers join the two bars
+  sketch spacers on xz(20 mm) { outline = circle(d: 14 mm, center: [60 mm, 1480 mm]) + circle(d: 12 mm, center: [286 mm, 1480 mm]) }
+  spacer = extrude(spacers, 40 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame root = place(origin: [376 mm, 0, 1480 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame tip = place(origin: [-144 mm, 0, 1480 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame rod = place(origin: [286 mm, 0, 1480 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

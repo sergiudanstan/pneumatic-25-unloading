@@ -1,0 +1,15 @@
+partdown 3
+part "Lagăr pivotant (10, 11)" {
+  material "4140 steel"
+  color "#aeb6bc"
+  made by machine
+
+  param side = 136 mm in 130..136 mm "Latură"
+  sketch plan on xy(1157 mm) { outline = rect(side, 150 mm, center: [376 mm, 0], corner: 8 mm) }
+  housing = extrude(plan, 46 mm)
+  sketch race_plan on xy(1202 mm) { outline = circle(d: 126 mm, center: [376 mm, 0]) }
+  race = extrude(race_plan, 14 mm)
+  bolts = hole(housing.top, at: grid(center: [376 mm, 0], count: [2, 2], step: [112 mm, 128 mm]), d: 11 mm, depth: 7 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame turn = place(origin: [376 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

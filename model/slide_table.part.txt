@@ -1,0 +1,14 @@
+partdown 3
+part "Masă mobilă" {
+  material "7075-T6"
+  color "#8d979f"
+  made by machine
+
+  param thick = 54 mm in 50..60 mm "Grosime"
+  sketch section on yz(266 mm) { outline = rect(240 mm, thick, center: [0, 1130 mm], corner: 4 mm) - circle(d: 24.6 mm, center: [-92 mm, 1130 mm]) - circle(d: 24.6 mm, center: [92 mm, 1130 mm]) }
+  table = extrude(section, 314 mm)
+  sketch rod_plan on yz(579 mm) { outline = circle(d: 20 mm, center: [0, 1130 mm]) }
+  piston_rod = extrude(rod_plan, 240 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ax = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+}

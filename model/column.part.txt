@@ -1,0 +1,24 @@
+partdown 3
+part "Coloană cu coroană dințată" {
+  material "1018 steel"
+  color "#e8a02b"
+  made by saw then weld then coat
+
+  param tall = 385 mm in 380..390 mm "Înălțime"
+  // Toothed plate turned by the pinion
+  sketch gear_plan on xy(1217 mm) { outline = move(gear(40, module: 4 mm), by: [376 mm, 0]) }
+  ring_gear = extrude(gear_plan, 20 mm)
+  sketch side_a on xz(-23 mm) { outline = polygon([[336 mm, 1235 mm], [416 mm, 1235 mm], [404 mm, 1237 mm + tall], [348 mm, 1237 mm + tall]], corner: 6 mm) }
+  cheek_back = extrude(side_a, 12 mm, down: true)
+  sketch side_b on xz(23 mm) { outline = polygon([[336 mm, 1235 mm], [416 mm, 1235 mm], [404 mm, 1237 mm + tall], [348 mm, 1237 mm + tall]], corner: 6 mm) }
+  cheek_front = extrude(side_b, 12 mm)
+  sketch back_plan on xy(1235 mm) { outline = rect(8 mm, 60 mm, center: [410 mm, 0]) }
+  back = extrude(back_plan, 60 mm)
+  sketch pins_plan on xz(42 mm) { outline = circle(d: 16 mm, center: [376 mm, 1560 mm]) + circle(d: 16 mm, center: [376 mm, 1480 mm]) + circle(d: 14 mm, center: [376 mm, 1270 mm]) }
+  pins = extrude(pins_plan, 84 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame turn = place(origin: [376 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame top = place(origin: [376 mm, 0, 1560 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame low = place(origin: [376 mm, 0, 1480 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame foot = place(origin: [376 mm, 0, 1270 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

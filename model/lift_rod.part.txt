@@ -1,0 +1,15 @@
+partdown 3
+part "Tija cilindrului" {
+  material "304 stainless"
+  color "#dfe3e6"
+  bought
+
+  param d = 12 mm in 10..12 mm "Diametru"
+  sketch rod_plan on xy(1310 mm) { outline = circle(d: d, center: [376 mm, 0]) }
+  rod = extrude(rod_plan, 141 mm)
+  sketch eye_plan on xz(9 mm) { outline = circle(d: 25 mm, center: [376 mm, 1460 mm]) - circle(d: 12.4 mm, center: [376 mm, 1460 mm]) }
+  rod_end = extrude(eye_plan, 18 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame axis = place(origin: [376 mm, 0, 1270 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame eye = place(origin: [376 mm, 0, 1460 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Cadru transportor" {
+  material "1018 steel"
+  color "#3f4a55"
+  made by saw then weld then coat
+
+  param length = 1050 mm in 1000..1060 mm "Lungime"
+  sketch rails_plan on xy(622 mm) { outline = rect(length, 12 mm, center: [276 mm, -414 mm]) + rect(length, 12 mm, center: [276 mm, -646 mm]) }
+  rails = extrude(rails_plan, 62 mm)
+  sketch axles on xz(660 mm) { outline = circle(d: 19 mm, center: [-215 mm, 667 mm]) + circle(d: 19 mm, center: [767 mm, 667 mm]) }
+  axle_holes = cut(axles, depth: 260 mm)
+  sketch tie_plan on xy(639 mm) { outline = repeat(rect(40 mm, 230 mm), at: [[-120 mm, -530 mm], [672 mm, -530 mm]]) }
+  ties = extrude(tie_plan, 24 mm)
+  sketch leg_plan on xy { outline = repeat(rect(40 mm, 40 mm, corner: 3 mm), at: [[-120 mm, -414 mm], [672 mm, -414 mm], [-120 mm, -646 mm], [672 mm, -646 mm]]) }
+  legs = extrude(leg_plan, 626 mm)
+  sketch foot_plan on xy { outline = repeat(rect(80 mm, 80 mm, corner: 5 mm), at: [[-120 mm, -414 mm], [672 mm, -414 mm], [-120 mm, -646 mm], [672 mm, -646 mm]]) }
+  feet = extrude(foot_plan, 8 mm)
+  sketch low_plan on xy(150 mm) { outline = rect(30 mm, 230 mm, center: [-120 mm, -530 mm]) + rect(30 mm, 230 mm, center: [672 mm, -530 mm]) }
+  low_ties = extrude(low_plan, 30 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

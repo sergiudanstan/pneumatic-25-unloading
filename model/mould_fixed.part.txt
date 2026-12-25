@@ -1,0 +1,14 @@
+partdown 3
+part "Matriță, partea fixă (4)" {
+  material "4140 steel"
+  color "#8a949c"
+  made by machine
+
+  param side = 270 mm in 250..280 mm "Latura matriței"
+  sketch plan on yz(-50 mm) { outline = rect(side, side, center: [0, 800 mm], corner: 6 mm) }
+  plate = extrude(plan, 50 mm)
+  sketch core_plan on yz(-71.6 mm) { outline = rect(144 mm, 114 mm, center: [0, 800 mm], corner: 9 mm) }
+  core = extrude(core_plan, 22 mm)
+  pins = hole(plate.left, at: grid(center: [0, 800 mm], count: [2, 2], step: [220 mm, 220 mm]), d: 20 mm, depth: 30 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

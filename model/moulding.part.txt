@@ -1,0 +1,13 @@
+partdown 3
+part "Piesă injectată (7)" {
+  material "PP"
+  color "#d2553c"
+  made by injection_mold
+
+  param depth = 25 mm in 20..25 mm "Adâncime"
+  sketch plan on yz(-112.9 mm) { outline = rect(150 mm, 120 mm, center: [0, 995 mm], corner: 12 mm) }
+  tray = extrude(plan, depth)
+  sketch inside_plan on tray.right { outline = rect(145 mm, 115 mm, center: [0, 995 mm], corner: 9.5 mm) }
+  inside = cut(inside_plan, depth: depth - 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Placă de ghidare (8)" {
+  material "304 stainless"
+  color "#b9c0c5"
+  made by laser then bend
+
+  param width = 300 mm in 260..320 mm "Lățime"
+  sketch side on yz(276 mm - width / 2) { outline = polygon([[-254.5 mm, 900 mm], [-254.5 mm, 780 mm], [-262 mm, 780 mm], [-262 mm, 878 mm], [-437 mm, 708 mm], [-445 mm, 708 mm]]) }
+  plate = extrude(side, width)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

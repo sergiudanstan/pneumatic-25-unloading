@@ -1,0 +1,11 @@
+partdown 3
+part "Platou mobil" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#d5d9d6"
+  made by cast then machine
+
+  param thick = 90 mm in 80..100 mm "Grosime"
+  sketch plan on yz(-630 mm) { outline = rect(500 mm, 560 mm, center: [0, 790 mm], corner: 14 mm) - repeat(circle(d: 50.8 mm), at: [[-190 mm, 600 mm], [190 mm, 600 mm], [-190 mm, 990 mm], [190 mm, 990 mm]]) }
+  platen = extrude(plan, thick)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Bandă de evacuare (9)" {
+  material "PU" (density: 1200 kg/m3)
+  color "#3b6b4c"
+  bought
+
+  param width = 212 mm in 200..214 mm "Lățime"
+  sketch loop on xz(530 mm + width / 2) {
+    outer = rect(982 mm, 66 mm, center: [276 mm, 667 mm]) + circle(d: 66 mm, center: [-215 mm, 667 mm]) + circle(d: 66 mm, center: [767 mm, 667 mm])
+    inner = rect(982 mm, 60 mm, center: [276 mm, 667 mm]) + circle(d: 60 mm, center: [-215 mm, 667 mm]) + circle(d: 60 mm, center: [767 mm, 667 mm])
+    outline = outer - inner
+  }
+  belt = extrude(loop, width, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
